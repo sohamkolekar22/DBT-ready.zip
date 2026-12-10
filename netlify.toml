@@ -1,0 +1,11 @@
+# The deployable app is the Vite + React frontend nested inside the repo.
+# The Python backend (backend/, infrastructure/) targets AWS SAM and is not built here.
+[build]
+  base = "dbt-ready-main/dbt-ready-main/frontend"
+  # Install from the lockfile first so the build works even when the
+  # environment hasn't run an install step (vite is a devDependency).
+  command = "npm ci --include=dev && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
